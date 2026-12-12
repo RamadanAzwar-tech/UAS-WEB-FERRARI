@@ -1,0 +1,276 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: #f0f0f3;
+    color: #222;
+}
+
+/* sidebar kiri */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100%;
+    background: #111;
+    padding: 20px 0;
+}
+
+.sidebar h2 {
+    color: #ffd800;
+    text-align: center;
+    margin: 0 0 20px;
+    font-size: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+}
+
+.sidebar a:hover {
+    background: #dc0000;
+}
+
+.sidebar a.logout {
+    background: #7a0000;
+    margin-top: 20px;
+}
+
+/* isi halaman */
+.main-content {
+    margin-left: 220px;
+    padding: 20px;
+}
+
+.main-content header {
+    background: white;
+    padding: 18px 20px;
+    border-left: 6px solid #dc0000;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.main-content header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.main-content header p {
+    margin: 0;
+}
+
+.tombol-tambah {
+    background: #dc0000;
+    color: white;
+    padding: 9px 16px;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+/* kartu dashboard */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.cards .card h3 {
+    margin: 0 0 8px;
+    color: #555;
+    font-size: 16px;
+}
+
+.cards .card p {
+    margin: 0;
+    font-size: 36px;
+    font-weight: bold;
+    color: #dc0000;
+}
+
+/* tabel data */
+.tabel-bungkus {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: #111;
+    color: white;
+}
+
+td a {
+    color: #dc0000;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.form-hapus {
+    display: inline;
+}
+
+.link-hapus {
+    background: none;
+    border: none;
+    color: #dc0000;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+}
+
+/* form tambah dan edit */
+form label {
+    display: block;
+    margin: 14px 0 5px;
+    font-weight: bold;
+}
+
+form input[type=text],
+form input[type=password],
+form input[type=date],
+form select,
+form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+form button {
+    background: #dc0000;
+    color: white;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 18px;
+    font-size: 15px;
+}
+
+form button:hover {
+    background: #a80000;
+}
+
+.batal {
+    margin-left: 12px;
+    color: #555;
+    text-decoration: none;
+}
+
+.pesan-error {
+    background: #ffd6d6;
+    color: #8a0000;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+/* halaman login */
+.halaman-login {
+    background: linear-gradient(135deg, #111, #7a0000);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.kotak-login {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 360px;
+}
+
+.kotak-login h2 {
+    margin: 0;
+    text-align: center;
+}
+
+.kotak-login .sub {
+    text-align: center;
+    color: #dc0000;
+    font-weight: bold;
+    margin: 4px 0 18px;
+}
+
+.kotak-login form button {
+    width: 100%;
+}
+
+.kembali-web {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+    color: #555;
+    text-decoration: none;
+}
+
+
+/* tampilan HP */
+@media (max-width: 800px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 10px 0;
+    }
+
+    .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .sidebar a {
+        padding: 10px 14px;
+    }
+
+    .sidebar a.logout {
+        margin-top: 0;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 12px;
+    }
+}

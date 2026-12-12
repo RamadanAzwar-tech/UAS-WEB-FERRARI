@@ -1,0 +1,259 @@
+/* reset: padding dan border dihitung masuk ke lebar elemen */
+* {
+    box-sizing: border-box;
+}
+
+/* pengaturan dasar seluruh halaman */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: #f5f5f5;
+    color: #222;
+}
+
+/* ===== HEADER DAN MENU ===== */
+
+/* bar merah di atas, logo di kiri dan menu di kanan */
+header {
+    background: #dc0000;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    position: relative;
+}
+
+/* tulisan logo */
+.logo {
+    font-size: 20px;
+    letter-spacing: 2px;
+    padding: 16px 0;
+}
+
+/* ikon kuda warna kuning */
+.logo .kuda {
+    color: #ffd800;
+    font-size: 26px;
+}
+
+/* daftar menu dibuat berjajar ke samping */
+nav ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+/* link menu */
+nav a {
+    color: white;
+    padding: 18px 16px;
+    display: block;
+    text-decoration: none;
+}
+
+/* warna menu saat disorot mouse */
+nav a:hover {
+    background: #a80000;
+}
+
+/* tombol Login Admin dibuat hitam biar beda */
+nav a.link-admin {
+    background: #111;
+}
+
+/* tombol hamburger, disembunyikan di layar besar */
+.tombol-menu {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* ===== HERO (BANNER HOME) ===== */
+
+/* banner besar di halaman utama */
+.hero {
+    background: linear-gradient(135deg, #111, #7a0000);
+    color: white;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin: 0 0 10px;
+    color: #ffd800;
+}
+
+.hero p {
+    margin: 0 0 25px;
+}
+
+/* tombol merah (Lihat Semua Info, Kembali) */
+.tombol {
+    display: inline-block;
+    background: #dc0000;
+    color: white;
+    padding: 10px 22px;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.tombol:hover {
+    background: #a80000;
+}
+
+/* ===== ISI HALAMAN ===== */
+
+/* pembungkus isi, dibatasi lebarnya dan ditengahkan */
+section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 30px 20px 80px;
+}
+
+/* judul bagian dengan garis merah di kiri */
+.judul-bagian {
+    border-left: 5px solid #dc0000;
+    padding-left: 10px;
+}
+
+/* susunan kartu otomatis menyesuaikan lebar layar */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* ===== KARTU ===== */
+
+/* kotak putih untuk tiap data */
+.kartu {
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s;
+}
+
+/* kartu naik sedikit saat disorot mouse */
+.kartu:hover {
+    transform: translateY(-4px);
+}
+
+/* foto di kartu, bagian atas foto dipertahankan supaya wajah tidak terpotong */
+.kartu img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+}
+
+/* bagian teks di dalam kartu */
+.isi-kartu {
+    padding: 15px;
+}
+
+.isi-kartu h3 {
+    margin: 8px 0;
+}
+
+/* link "Baca selengkapnya" */
+.isi-kartu a {
+    color: #dc0000;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* pengganti foto kalau data belum punya foto */
+.foto-kosong {
+    height: 220px;
+    background: linear-gradient(135deg, #dc0000, #7a0000);
+    color: #ffd800;
+    font-size: 48px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* versi lebih tinggi untuk halaman detail */
+.foto-kosong.besar {
+    height: 260px;
+    border-radius: 6px;
+}
+
+/* label kategori warna kuning */
+.label {
+    background: #ffd800;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 3px;
+}
+
+/* ===== FILTER DAN PENCARIAN ===== */
+
+.filter {
+    margin-bottom: 15px;
+}
+
+/* tombol kategori berbentuk pil */
+.filter a {
+    display: inline-block;
+    padding: 6px 14px;
+    margin: 0 4px 6px 0;
+    background: #ddd;
+    color: #222;
+    text-decoration: none;
+    border-radius: 20px;
+}
+
+/* kategori yang sedang dipilih atau disorot mouse jadi merah */
+.filter a.aktif,
+.filter a:hover {
+    background: #dc0000;
+    color: white;
+}
+
+/* kotak pencarian judul */
+.kotak-cari {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+
+/* ===== HALAMAN DETAIL ===== */
+
+.detail {
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.detail img {
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+}
+
+/* footer menempel di bawah layar dan teksnya di tengah */
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    font-size: 14px;
+}
